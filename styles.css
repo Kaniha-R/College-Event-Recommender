@@ -354,7 +354,6 @@ main.container { flex: 1 0 auto; }
 
 @media (max-width: 767.98px) {
     .site-footer {
-        padding-bottom: 4.5rem !important;
+        padding-bottom: 3.25rem !important;
     }
 }
-
