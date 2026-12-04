@@ -1,5 +1,5 @@
 /* =========================================================
-   CampusPulse AI — static single-page application
+   TrackFest — static single-page application
    Hash routing (#/dashboard) so refresh never 404s on Netlify.
    ========================================================= */
 (function () {
@@ -12,7 +12,7 @@
     var alertEl = document.getElementById("alertArea");
 
     var pendingFlash = [];
-    var dashState = { category: "All", q: "", sort: "date" };
+    var dashState = { category: "All", q: "", sort: "date", showRecoOnly: false };
     var dashCache = null;
 
     /* ======================= helpers ======================= */
@@ -50,7 +50,7 @@
         if (!user) { return "#/login/student"; }
         return user.role === "college" ? "#/institute" : (user.role === "admin" ? "#/admin" : "#/dashboard");
     }
-    var redirected = false;   /* true when a redirect is pending, so the next render owns the flash messages */
+    var redirected = false;
     function go(hash) {
         if (location.hash === hash) { route(); } else { location.hash = hash; }
         redirected = true;
@@ -130,34 +130,58 @@
     }
 
     /* ======================= navigation bar ======================= */
+    /* ======================= navigation bar ======================= */
     function renderNav(user) {
+        var current = (location.hash.replace(/^#\/?/, "") || "").split("/")[0];
+
+        function navLink(href, label, activeKeys) {
+            var isActive = activeKeys.indexOf(current) !== -1;
+            return '<a href="' + href + '" class="nav-link tf-nav-link' + (isActive ? " active" : "") + '">' + label + "</a>";
+        }
+
         if (!user) {
-            navEl.innerHTML =
-                '<a href="#/login/student" class="btn btn-sm btn-outline-light">Login</a>' +
-                '<a href="#/register/student" class="btn btn-sm btn-primary">Register</a>';
+            if (current === "login" || current === "register" || current === "") {
+                navEl.innerHTML = '<span class="text-light opacity-75 small">College Event Recommender</span>';
+            } else {
+                navEl.innerHTML =
+                    '<div class="d-flex align-items-center gap-2">' +
+                    '<a href="#/login/student" class="btn btn-sm btn-outline-light">Login</a>' +
+                    '<a href="#/register/student" class="btn btn-sm btn-primary fw-semibold">Register</a>' +
+                    "</div>";
+            }
             return;
         }
-        var html = '<span class="text-light small me-2">Hi, ' + esc(user.name) + " (" + roleLabel(user.role) + ")</span>";
+
+        var links = "";
+
         if (user.role === "college") {
-            html += '<a href="#/institute" class="btn btn-sm btn-outline-light">Dashboard</a>' +
-                '<a href="#/profile" class="btn btn-sm btn-outline-light">Institution Profile</a>' +
-                '<a href="#/create-event" class="btn btn-sm btn-primary">+ Post Event</a>';
+            links = navLink("#/institute", "Dashboard", ["institute"]);
+        } else if (user.role === "admin") {
+            links =
+                navLink("#/dashboard", "Events", ["dashboard"]) +
+                navLink("#/admin", "Admin Panel", ["admin"]) +
+                navLink("#/profile", "My Profile", ["profile"]);
         } else {
-            html += '<a href="#/dashboard" class="btn btn-sm btn-outline-light">Events</a>' +
-                '<a href="#/profile" class="btn btn-sm btn-outline-light">My Profile</a>';
-            if (user.role === "admin") {
-                html += '<a href="#/create-event" class="btn btn-sm btn-primary">+ Post Event</a>' +
-                    '<a href="#/admin" class="btn btn-sm btn-warning fw-semibold">Admin Panel</a>';
-            }
+            links =
+                navLink("#/dashboard", "Events", ["dashboard"]) +
+                navLink("#/profile", "My Profile", ["profile"]);
         }
-        html += '<button type="button" class="btn btn-sm btn-danger" data-action="logout">Logout</button>';
-        navEl.innerHTML = html;
+
+        navEl.innerHTML =
+            '<div class="navbar-nav flex-lg-row gap-1 gap-lg-2">' + links + "</div>" +
+            '<div class="d-flex align-items-center flex-wrap gap-2 ms-lg-2 pt-2 pt-lg-0 tf-nav-right">' +
+            '<span class="tf-user-pill" title="' + esc(user.email) + '">' +
+            '<span class="tf-user-dot"></span>' +
+            esc(user.name) + ' <span class="opacity-75">(' + roleLabel(user.role) + ")</span>" +
+            "</span>" +
+            '<button type="button" class="btn btn-sm btn-outline-danger tf-logout-btn" data-action="logout">Logout</button>' +
+            "</div>";
     }
 
     /* ======================= LOGIN ======================= */
     var DEMO = {
-        student: { who: "Student", id: "student@campuspulse.demo", pw: "student123" },
-        institution: { who: "Institution", id: "institution@campuspulse.demo", pw: "inst123" },
+        student: { who: "Student", id: "student@trackfest.demo", pw: "student123" },
+        institution: { who: "Institution", id: "institution@trackfest.demo", pw: "inst123" },
         admin: { who: "Admin", id: "System Admin", pw: "admin123" }
     };
 
@@ -263,7 +287,7 @@
             interests: role === "student" ? (f.interests || []) : []
         });
         S.setSession(user.user_id);
-        flash("success", "Account created successfully. Welcome to CampusPulse AI, " + user.name + "!");
+        flash("success", "Account created successfully. Welcome to TrackFest, " + user.name + "!");
         go(homeFor(user));
     }
 
@@ -302,20 +326,60 @@
             enrollButton(ev, user, enrolled, !opts.rec) + "</div></div></div></div></div>";
     }
 
+    function applyDashboardView() {
+        var allSec = document.getElementById("allEventsSection");
+        var recoSec = document.getElementById("recoSection");
+        var toggleBtn = document.getElementById("toggleRecoBtn");
+        if (!allSec || !recoSec) { return; }
+
+        if (dashState.showRecoOnly) {
+            allSec.classList.add("d-none");
+            recoSec.classList.remove("d-none");
+            if (toggleBtn) {
+                toggleBtn.classList.remove("btn-outline-primary");
+                toggleBtn.classList.add("btn-primary");
+            }
+        } else {
+            recoSec.classList.add("d-none");
+            allSec.classList.remove("d-none");
+            if (toggleBtn) {
+                toggleBtn.classList.remove("btn-primary");
+                toggleBtn.classList.add("btn-outline-primary");
+            }
+        }
+    }
+
     function pageDashboard(user) {
         var isStudent = user.role === "student";
         var catButtons = ["All"].concat(S.CATEGORIES).map(function (c) {
             return '<button type="button" class="btn btn-sm ' + (dashState.category === c ? "active" : "") + '" data-action="set-category" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
         }).join("");
+
+        var recoBtnHtml = isStudent
+            ? '<button type="button" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-2" id="toggleRecoBtn" data-action="toggle-reco">' +
+              '<span>&#10024; Recommended For You</span>' +
+              '<span class="badge bg-primary text-white" id="recoCountBadge">0</span>' +
+              "</button>"
+            : "";
+
         appEl.innerHTML =
-            (isStudent ? '<div id="recoSection"></div>' : "") +
-            '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><h4 class="fw-bold mb-0">All Upcoming Campus Events</h4>' +
-            '<div class="category-filter" id="categoryFilter">' + catButtons + "</div></div>" +
-            '<div class="row g-2 mb-4"><div class="col-md-8"><input type="search" id="eventSearch" class="form-control" placeholder="Search by title, description, tags, venue or college" value="' + esc(dashState.q) + '" aria-label="Search events"></div>' +
+            /* ALL UPCOMING EVENTS SECTION AT THE TOP */
+            '<div id="allEventsSection">' +
+            '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">' +
+            '<h4 class="fw-bold mb-0">All Upcoming Campus Events</h4>' +
+            '<div class="d-flex align-items-center flex-wrap gap-2">' +
+            '<div class="category-filter" id="categoryFilter">' + catButtons + "</div>" +
+            recoBtnHtml +
+            "</div></div>" +
+            '<div class="row g-2 mb-3"><div class="col-md-8"><input type="search" id="eventSearch" class="form-control" placeholder="Search by title, description, tags, venue or college" value="' + esc(dashState.q) + '" aria-label="Search events"></div>' +
             '<div class="col-md-4"><select id="eventSort" class="form-select" aria-label="Sort events">' +
             '<option value="date">Sort: Soonest first</option><option value="date-desc">Sort: Latest first</option><option value="title">Sort: Title A-Z</option>' +
             (isStudent ? '<option value="match">Sort: Best AI match</option>' : "") + "</select></div></div>" +
-            '<div class="small text-muted mb-3" id="eventCount"></div><div class="row g-4" id="eventGrid"></div>';
+            '<div class="small text-muted mb-3" id="eventCount"></div><div class="row g-4" id="eventGrid"></div>' +
+            "</div>" +
+            /* RECOMMENDED SECTION (HIDDEN BY DEFAULT; SHOWN ALONE WHEN BUTTON CLICKED) */
+            (isStudent ? '<div id="recoSection" class="d-none"></div>' : "");
+
         document.getElementById("eventSort").value = dashState.sort;
         if (document.getElementById("eventSort").value !== dashState.sort) { dashState.sort = "date"; document.getElementById("eventSort").value = "date"; }
 
@@ -330,9 +394,12 @@
         if (isStudent) {
             var rec = R.recommend(user, pool, past, 3);
             R.recommend(user, all, past, 999).results.forEach(function (e) { dashCache.scores[e.event_id] = e.match_score; });
+            var badge = document.getElementById("recoCountBadge");
+            if (badge) { badge.textContent = rec.results.length; }
             renderRecommendations(user, rec, enrolled);
         }
         renderEventGrid();
+        applyDashboardView();
     }
 
     function renderRecommendations(user, rec, enrolled) {
@@ -351,7 +418,12 @@
         } else {
             body = '<div class="row g-4">' + rec.results.map(function (ev) { return eventCard(ev, user, enrolled, { rec: true, match: true }); }).join("") + "</div>";
         }
-        el.innerHTML = '<div class="mb-5"><div class="mb-3"><h4 class="fw-bold mb-0">Recommended For You</h4><small class="text-muted">' + subtitle + "</small></div>" + body + "</div>";
+        el.innerHTML =
+            '<div class="mb-5">' +
+            '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">' +
+            '<div><h4 class="fw-bold mb-0">&#10024; Recommended For You</h4><small class="text-muted">' + subtitle + "</small></div>" +
+            '<button type="button" class="btn btn-sm btn-outline-secondary" data-action="back-to-all">&larr; Back to All Events</button>' +
+            "</div>" + body + "</div>";
     }
 
     function renderEventGrid() {
@@ -710,7 +782,7 @@
             return '<input type="search" class="form-control form-control-sm" style="max-width:260px;" placeholder="' + label + '" data-filter="' + id + '" aria-label="' + label + '">';
         }
         appEl.innerHTML =
-            '<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"><h3 class="fw-bold mb-0">System Admin Management Panel</h3><a href="#/create-event" class="btn btn-primary">+ Add Event</a></div>' +
+            '<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"><h3 class="fw-bold mb-0">System Admin Management Panel</h3></div>' +
             '<div class="row g-3 mb-4">' + stat("Total Registered Users &amp; Colleges", users.length) + stat("Students", students) + stat("Institutions", insts) +
             stat("Active Campus Events", events.length) + stat("Published Events", published) + stat("Total Student Enrollments", regs.length) + "</div>" +
             '<div class="card p-4 mb-4 no-hover"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><h5 class="fw-bold mb-0">Manage All Events</h5>' + search("evTable", "Search events") + "</div>" +
@@ -767,7 +839,6 @@
             var inst = bootstrap.Modal.getInstance(m);
             if (inst) { inst.hide(); }
         });
-        /* If a modal was still animating, Bootstrap ignores hide(); force only those modals closed shortly after. */
         setTimeout(function () {
             open.forEach(function (m) {
                 if (!m.classList.contains("show")) { return; }
@@ -841,12 +912,20 @@
         switch (a) {
             case "logout": S.clearSession(); flash("info", "You have been logged out."); go("#/login/student"); break;
             case "enroll": openEnroll(id); break;
+            case "toggle-reco":
+                dashState.showRecoOnly = !dashState.showRecoOnly;
+                applyDashboardView();
+                break;
+            case "back-to-all":
+                dashState.showRecoOnly = false;
+                applyDashboardView();
+                break;
             case "set-category":
                 dashState.category = t.getAttribute("data-cat");
                 document.querySelectorAll("#categoryFilter .btn").forEach(function (b) { b.classList.toggle("active", b === t); });
                 renderEventGrid(); break;
             case "clear-filters":
-                dashState = { category: "All", q: "", sort: dashState.sort }; route(); break;
+                dashState = { category: "All", q: "", sort: dashState.sort, showRecoOnly: false }; route(); break;
             case "delete-event": deleteEvent(id); break;
             case "delete-user": deleteUser(id); break;
             case "delete-registration": deleteRegistration(id, false); break;
@@ -859,7 +938,7 @@
             case "reset-demo":
                 confirmDialog("This erases ALL accounts, events and registrations stored in this browser and restores the original demo data.", "Reset data", "Reset demo data").then(function (ok) {
                     if (!ok) { return; }
-                    S.resetDemoData(); dashState = { category: "All", q: "", sort: "date" };
+                    S.resetDemoData(); dashState = { category: "All", q: "", sort: "date", showRecoOnly: false };
                     flash("success", "Demo data restored. Please sign in again."); go("#/login/student");
                 });
                 break;
