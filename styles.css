@@ -339,3 +339,15 @@ main.container { flex: 1 0 auto; }
         margin-top: 0.35rem;
     }
 }
+
+.tf-offcanvas {
+    background-color: #0f172a !important;
+    max-width: 280px;
+}
+
+@media (min-width: 992px) {
+    .tf-offcanvas {
+        max-width: none;
+        background-color: transparent !important;
+    }
+}
