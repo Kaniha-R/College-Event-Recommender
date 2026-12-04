@@ -351,3 +351,10 @@ main.container { flex: 1 0 auto; }
         background-color: transparent !important;
     }
 }
+
+@media (max-width: 767.98px) {
+    .site-footer {
+        padding-bottom: 4.5rem !important;
+    }
+}
+
