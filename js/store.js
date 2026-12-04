@@ -1,5 +1,5 @@
 /* =========================================================
-   CampusPulse AI — LocalStorage data layer
+   TrackFest — LocalStorage data layer
    Replaces the original MySQL tables: users, events, registrations
    ========================================================= */
 (function (global) {
@@ -10,7 +10,7 @@
         events: "cp_events",
         registrations: "cp_registrations",
         session: "cp_session",
-        seeded: "cp_seeded_v1"
+        seeded: "cp_seeded_v2"
     };
 
     var CATEGORIES = ["Hackathon", "Workshop", "Symposium", "Coding", "Design", "Hardware", "Cultural", "Sports"];
@@ -187,19 +187,19 @@
             return true;
         },
         resetDemoData: function () {
-            var keys = [KEYS.users, KEYS.events, KEYS.registrations, KEYS.session];
+            var keys = [KEYS.users, KEYS.events, KEYS.registrations, KEYS.session, "cp_seeded_v1"];
             keys.forEach(function (k) { try { global.localStorage.removeItem(k); } catch (e) { /* ignore */ } delete memoryFallback[k]; });
 
-            var admin = { user_id: "u_admin", name: "System Admin", email: "admin@campuspulse.demo", password_hash: hash("admin123"),
-                role: "admin", college_name: "CampusPulse HQ", department: "", year: null, interests: [], created_at: nowStamp() };
-            var inst1 = { user_id: "u_inst1", name: "Dr. Meera Nair", email: "institution@campuspulse.demo", password_hash: hash("inst123"),
+            var admin = { user_id: "u_admin", name: "System Admin", email: "admin@trackfest.demo", password_hash: hash("admin123"),
+                role: "admin", college_name: "TrackFest HQ", department: "", year: null, interests: [], created_at: nowStamp() };
+            var inst1 = { user_id: "u_inst1", name: "Dr. Meera Nair", email: "institution@trackfest.demo", password_hash: hash("inst123"),
                 role: "college", college_name: "Mount Zion College of Engineering and Technology", department: "", year: null, interests: [], created_at: nowStamp() };
             var inst2 = { user_id: "u_inst2", name: "Prof. Arun Kumar", email: "events@nitc-demo.edu", password_hash: hash("inst123"),
                 role: "college", college_name: "Trichy Institute of Technology", department: "", year: null, interests: [], created_at: nowStamp() };
-            var stu1 = { user_id: "u_stu1", name: "Aarav Sharma", email: "student@campuspulse.demo", password_hash: hash("student123"),
+            var stu1 = { user_id: "u_stu1", name: "Aarav Sharma", email: "student@trackfest.demo", password_hash: hash("student123"),
                 role: "student", college_name: "Mount Zion College of Engineering and Technology", department: "AI & Data Science", year: 3,
                 interests: ["AI/ML", "Data Science", "Hackathons"], created_at: nowStamp() };
-            var stu2 = { user_id: "u_stu2", name: "Priya Lakshmi", email: "priya@campuspulse.demo", password_hash: hash("student123"),
+            var stu2 = { user_id: "u_stu2", name: "Priya Lakshmi", email: "priya@trackfest.demo", password_hash: hash("student123"),
                 role: "student", college_name: "Trichy Institute of Technology", department: "Electronics & Communication", year: 2,
                 interests: ["IoT & Robotics", "Electronics", "Cultural Events"], created_at: nowStamp() };
             Store.saveUsers([admin, inst1, inst2, stu1, stu2]);
