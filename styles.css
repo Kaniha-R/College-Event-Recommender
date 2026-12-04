@@ -1,0 +1,262 @@
+/* =========================================================
+   CampusPulse AI — Dashboard & App Stylesheet
+   Matches your exact dashboard.html Bootstrap classes
+   ========================================================= */
+
+:root {
+    --primary-blue: #2563eb;
+    --primary-blue-hover: #1d4ed8;
+    --navy-dark: #0f172a;
+    --slate-bg: #f1f5f9;
+    --card-surface: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-subtle: #e2e8f0;
+}
+
+body {
+    background-color: var(--slate-bg);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Section Headings */
+h4.fw-bold {
+    color: var(--navy-dark);
+    letter-spacing: -0.02em;
+}
+
+/* Base Event Cards */
+.card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Recommended Section Cards (matches your .card.border-primary) */
+.card.border-primary {
+    border: 1.5px solid rgba(37, 99, 235, 0.35) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+}
+
+.card.border-primary:hover {
+    border-color: var(--primary-blue) !important;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+}
+
+/* Card Typography */
+.card h5.fw-bold {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--navy-dark);
+    margin-top: 0.25rem;
+}
+
+.card .text-muted {
+    color: var(--text-secondary) !important;
+    line-height: 1.55;
+}
+
+.card .text-primary.fw-semibold {
+    color: var(--primary-blue) !important;
+    background-color: #eff6ff;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 0.8rem;
+}
+
+/* Badges */
+.match-badge {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.42em 0.78em;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.badge.bg-secondary {
+    background-color: #e2e8f0 !important;
+    color: #1e293b !important;
+    font-weight: 600;
+    padding: 0.42em 0.75em;
+    border-radius: 6px;
+}
+
+.badge.bg-dark {
+    background-color: var(--navy-dark) !important;
+    font-weight: 500;
+    padding: 0.42em 0.75em;
+    border-radius: 6px;
+}
+
+.badge.bg-success {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #86efac;
+    font-weight: 600;
+    padding: 0.45em 0.8em;
+    border-radius: 8px;
+}
+
+/* Card Footer Divider */
+.card .border-top {
+    border-top: 1px solid var(--border-subtle) !important;
+}
+
+/* Action Buttons */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-hover);
+    border-color: var(--primary-blue-hover);
+}
+
+.btn-outline-primary {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+/* Category Filter Button Group */
+.btn-group .btn-outline-dark {
+    border-color: #cbd5e1;
+    color: var(--text-secondary);
+    background-color: #ffffff;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+}
+
+.btn-group .btn-outline-dark:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    color: var(--navy-dark);
+}
+
+.btn-group .btn-outline-dark.active {
+    background-color: var(--navy-dark);
+    border-color: var(--navy-dark);
+    color: #ffffff;
+}
+
+/* Static / Form Cards (no lift on hover while typing) */
+.card.no-hover:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Profile Header & Interest Chips */
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.interest-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    background-color: #f8fafc;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+}
+
+.interest-chip:hover {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.interest-chip input:checked + span {
+    color: var(--primary-blue-hover);
+    font-weight: 600;
+}
+
+/* =========================================================
+   Static-edition additions
+   ========================================================= */
+html, body { min-height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main.container { flex: 1 0 auto; }
+.site-footer { background: #ffffff; flex-shrink: 0; }
+
+.navbar-brand { letter-spacing: -0.01em; }
+.navbar .btn { white-space: nowrap; }
+
+/* Category filter wraps nicely on small screens */
+.category-filter { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.category-filter .btn {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px !important;
+    color: var(--text-secondary);
+    background-color: #ffffff;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+}
+.category-filter .btn:hover { background-color: #e2e8f0; color: var(--navy-dark); }
+.category-filter .btn.active { background-color: var(--navy-dark); border-color: var(--navy-dark); color: #ffffff; }
+
+/* Badges used for event status */
+.badge.bg-info { background-color: #cffafe !important; color: #155e75 !important; font-weight: 600; border-radius: 6px; padding: 0.42em 0.75em; }
+.badge.bg-danger { border-radius: 6px; padding: 0.42em 0.75em; font-weight: 600; }
+.badge.bg-warning { border-radius: 6px; padding: 0.42em 0.75em; font-weight: 600; }
+
+/* Demo credentials box */
+.demo-box { background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.82rem; }
+.demo-box code { color: #1e3a8a; background: #dbeafe; padding: 0.05rem 0.35rem; border-radius: 4px; }
+.storage-note { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* Event poster placeholder + thumbnails */
+.thumb-56 { width: 56px; height: 56px; object-fit: cover; }
+.event-poster { height: 170px; object-fit: cover; }
+
+/* Match meter in recommended cards */
+.match-meter { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.match-meter > span { display: block; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); }
+
+.table > :not(caption) > * > * { vertical-align: middle; }
+.empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--text-secondary); }
+.empty-state .emoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+@media (max-width: 575.98px) {
+    .navbar .container { gap: 0.5rem; }
+    .card.p-4 { padding: 1.25rem !important; }
+}
