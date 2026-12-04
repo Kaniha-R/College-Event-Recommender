@@ -1,5 +1,5 @@
 /* =========================================================
-   CampusPulse AI — client-side recommendation engine
+  TrackFest — client-side recommendation engine
    TF-IDF vectors + cosine similarity (no API, no key, no server)
    ========================================================= */
 (function (global) {
