@@ -1,13 +1,13 @@
-# CampusPulse AI — Static (Netlify) Edition
+# TrackFest — Static (Netlify) Edition
 
-The CampusPulse AI college-event recommender, converted from Flask/Jinja/MySQL into a
+The TrackFest college-event recommender, converted from Flask/Jinja/MySQL into a
 **100% static website** (HTML5 + CSS3 + vanilla JavaScript + Bootstrap 5). All data lives in the
 browser's **LocalStorage**. No Python, Node, PHP, SQL, Firebase or API keys are needed.
 
 ```
-campuspulse-netlify/
+TrackFest-netlify/
 ├── index.html          ← app shell (navbar, modals, footer)
-├── styles.css          ← original CampusPulse styles + small additions
+├── styles.css          ← original TrackFest styles + small additions
 ├── app.js              ← router, pages, forms, all portal logic
 ├── js/
 │   ├── store.js        ← LocalStorage "database" + demo-data seeding
