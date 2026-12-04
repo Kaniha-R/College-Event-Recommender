@@ -22,11 +22,17 @@
             </span>
             <span>TrackFest</span>
         </a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#tfNavCollapse" aria-controls="tfNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#tfNavDrawer" aria-controls="tfNavDrawer" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse justify-content-end" id="tfNavCollapse">
-            <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 gap-lg-3 pt-3 pt-lg-0" id="navActions"></div>
+        <div class="offcanvas offcanvas-end text-bg-dark tf-offcanvas" tabindex="-1" id="tfNavDrawer" aria-labelledby="tfNavDrawerLabel">
+            <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+                <h5 class="offcanvas-title fw-bold" id="tfNavDrawerLabel">TrackFest</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body justify-content-lg-end">
+                <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 gap-lg-3 w-100 justify-content-lg-end" id="navActions"></div>
+            </div>
         </div>
     </div>
 </nav>
