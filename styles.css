@@ -1,5 +1,5 @@
 /* =========================================================
-   CampusPulse AI — Dashboard & App Stylesheet
+   TrackFest — Dashboard & App Stylesheet
    Matches your exact dashboard.html Bootstrap classes
    ========================================================= */
 
@@ -259,4 +259,83 @@ main.container { flex: 1 0 auto; }
 @media (max-width: 575.98px) {
     .navbar .container { gap: 0.5rem; }
     .card.p-4 { padding: 1.25rem !important; }
+}
+
+/* Recommendation Toggle Button */
+#toggleRecoBtn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.32rem 0.85rem;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   Unified Sticky Navigation Bar
+   ========================================================= */
+.tf-navbar {
+    background-color: #0f172a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.tf-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tf-nav-link {
+    color: #cbd5e1 !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem !important;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tf-nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tf-nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(37, 99, 235, 0.28);
+    font-weight: 600;
+}
+
+.tf-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-size: 0.82rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.tf-user-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    flex-shrink: 0;
+}
+
+.tf-logout-btn {
+    border-radius: 8px;
+    font-size: 0.82rem;
+    padding: 0.32rem 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+    .tf-nav-right {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 0.35rem;
+    }
 }
