@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CampusPulse AI — discover and enroll in campus events recommended for your interests.">
+    <meta name="description" content="TrackFest — discover and enroll in campus events recommended for your interests.">
     <meta name="theme-color" content="#0f172a">
     <title>TrackFest | College Event Recommender</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M12 54h20l10-26 16 44 10-18h20' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -11,10 +11,23 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark tf-navbar sticky-top mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="#/">TrackFest</a>
-        <div class="d-flex align-items-center gap-2 flex-wrap" id="navActions"></div>
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#/">
+            <span class="tf-brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 100 100">
+                    <rect width="100" height="100" rx="22" fill="#2563eb"/>
+                    <path d="M12 54h20l10-26 16 44 10-18h20" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span>TrackFest</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#tfNavCollapse" aria-controls="tfNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="tfNavCollapse">
+            <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 gap-lg-3 pt-3 pt-lg-0" id="navActions"></div>
+        </div>
     </div>
 </nav>
 
@@ -24,8 +37,8 @@
 </main>
 
 <footer class="site-footer border-top py-3">
-    <div class="container small text-muted d-flex flex-wrap justify-content-between gap-2">
-        <span>TrackFest &middot; static edition. Data is saved in <strong>this browser's LocalStorage</strong> and is not shared between users or devices.</span>
+    <div class="container small text-muted d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>TrackFest &middot; Developed by <strong>KANIHA R</strong></span>
         <button type="button" class="btn btn-link btn-sm p-0 text-muted" data-action="reset-demo">Reset demo data</button>
     </div>
 </footer>
